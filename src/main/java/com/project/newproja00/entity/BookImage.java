@@ -13,8 +13,9 @@ public class BookImage {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
-    private int type;
-    private String url;
+    private int type; //1.썸네일 2.일반이미지 3.상세이미지
+    private String originalFileName;
+    private String fileName;
 
     @ManyToOne
     @JoinColumn(name = "book_id", referencedColumnName = "id", nullable = false)

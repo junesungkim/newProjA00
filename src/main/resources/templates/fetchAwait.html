@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <title>Fetch API Example</title>
+</head>
+<body>
+<h1>Fetch API Example</h1>
+<form id="dataForm">
+  <input type="text" id="inputData" placeholder="Enter some data">
+  <button type="button" onclick="submitData()">Submit</button>
+</form>
+<p id="responseMessage">여기에 응답데이터 출력!!!!</p>
+<script>
+  async function submitData() {
+    const data = document.getElementById("inputData").value;
+    try {
+      const response = await fetch('/submitData', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify(data)
+      });
+      const responseData = await response.text();
+      document.getElementById("responseMessage").innerHTML = "<font color='red'>"+data+"</font>";
+    }catch(error){
+       console.log("Error : ", error);
+    }
+  }
+</script>
+</body>
+</html>
